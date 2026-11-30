@@ -1,0 +1,100 @@
+{
+  "realm": "trip-planner",
+  "enabled": true,
+  "displayName": "AI Trip Planner",
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "Standard user — can query the travel agent"
+      },
+      {
+        "name": "admin",
+        "description": "Administrator — can access usage stats and manage the app"
+      }
+    ]
+  },
+  "defaultRoles": ["user"],
+  "clients": [
+    {
+      "clientId": "trip-planner-frontend",
+      "name": "Trip Planner Frontend Client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8501/*",
+        "http://127.0.0.1:8501/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8501",
+        "http://127.0.0.1:8501",
+        "+"
+      ],
+      "protocolMappers": [
+        {
+          "name": "realm-roles-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "user.attribute": "foo",
+            "access.token.claim": "true",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "id.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "trip-planner-backend",
+      "name": "Trip Planner Backend Service",
+      "enabled": true,
+      "bearerOnly": true
+    }
+  ],
+  "users": [
+    {
+      "username": "traveler",
+      "enabled": true,
+      "email": "traveler@example.com",
+      "firstName": "Happy",
+      "lastName": "Traveler",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "traveler123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "tripadmin",
+      "enabled": true,
+      "email": "admin@example.com",
+      "firstName": "Trip",
+      "lastName": "Admin",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["user", "admin"]
+    }
+  ]
+}

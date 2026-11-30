@@ -1,0 +1,133 @@
+
+{
+  "realm": "app-realm",
+  "enabled": true,
+  "displayName": "Analytics Portal",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "accessTokenLifespan": 300,
+  "ssoSessionMaxLifespan": 36000,
+
+  "roles": {
+    "realm": [
+      { "name": "ADMIN",   "description": "Full system access" },
+      { "name": "ANALYST", "description": "Data analysis and report generation" },
+      { "name": "VIEWER",  "description": "Read-only dashboard access" }
+    ]
+  },
+
+  "clients": [
+    {
+      "clientId": "streamlit-client",
+      "name": "Analytics Portal Frontend",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8501/*",
+        "http://127.0.0.1:8501/*"
+      ],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8501/*"
+      }
+    },
+    {
+      "clientId": "fastapi-api",
+      "name": "Analytics Portal Backend API",
+      "enabled": true,
+      "bearerOnly": false,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "secret": "fastapi-api-secret",
+      "protocolMappers": [
+        {
+          "name": "fastapi-audience-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "fastapi-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+
+  "clientScopes": [
+    {
+      "name": "fastapi-api-scope",
+      "description": "Scope that adds the fastapi-api audience to the access token",
+      "protocol": "openid-connect",
+      "attributes": { "include.in.token.scope": "true" },
+      "protocolMappers": [
+        {
+          "name": "fastapi-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "fastapi-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+
+  "users": [
+    {
+      "username": "alice_admin",
+      "email": "alice@analytics.local",
+      "firstName": "Alice",
+      "lastName": "Admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "alice123", "temporary": false }],
+      "realmRoles": ["ADMIN", "ANALYST", "VIEWER"]
+    },
+    {
+      "username": "bob_analyst",
+      "email": "bob@analytics.local",
+      "firstName": "Bob",
+      "lastName": "Analyst",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "bob123", "temporary": false }],
+      "realmRoles": ["ANALYST", "VIEWER"]
+    },
+    {
+      "username": "carol_viewer",
+      "email": "carol@analytics.local",
+      "firstName": "Carol",
+      "lastName": "Viewer",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "carol123", "temporary": false }],
+      "realmRoles": ["VIEWER"]
+    }
+  ],
+
+  "scopeMappings": [
+    {
+      "clientScope": "fastapi-api-scope",
+      "roles": []
+    }
+  ],
+
+  "defaultDefaultClientScopes": [
+    "profile", "email", "roles", "web-origins", "acr", "fastapi-api-scope"
+  ]
+}
