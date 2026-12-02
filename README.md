@@ -98,7 +98,33 @@ Implemented optimizations include:
 
 > Performance measurements are being evaluated against a baseline. Actual latency depends on LLM provider response times, rate limits, external APIs, and conversation context.
 
-## 🛠️ Getting Started
+## 🐳 Running with Docker (Recommended)
+
+You can run the entire application (Backend, Frontend, and Keycloak Auth Server) without installing Python or local dependencies using Docker Compose:
+
+### 1. Configure Environment Variables
+Ensure you have a `.env` file in the project root with your API keys:
+```env
+GROQ_API_KEY=your_groq_api_key
+GPLACES_API_KEY=your_google_places_api_key
+TAVILY_API_KEY=your_tavily_api_key
+OPENWEATHERMAP_API_KEY=your_openweathermap_api_key
+EXCHANGE_RATE_API_KEY=your_exchange_rate_api_key
+```
+
+### 2. Start All Services
+```bash
+docker-compose up --build
+```
+
+### 3. Access Services
+- **Streamlit Frontend**: `http://localhost:8501`
+- **FastAPI Backend**: `http://localhost:8000` (Docs: `http://localhost:8000/docs`)
+- **Keycloak IAM**: `http://localhost:8080` (Admin Console: `admin` / `admin`, Realm: `trip-planner`)
+
+---
+
+## 🛠️ Getting Started (Local Setup)
 
 ### Prerequisites
 

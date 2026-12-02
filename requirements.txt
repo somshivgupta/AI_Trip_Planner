@@ -8,9 +8,13 @@ uvicorn
 pydantic
 httpx
 requests
+pyyaml
+cachetools
+python-jose[cryptography]
 langchain_google_community
 langchain_tavily
 langchain_groq
+langchain_ollama
 langchain_openai
 langgraph
 langchain-google-community[places]
