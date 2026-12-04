@@ -49,7 +49,7 @@ class ModelLoader(BaseModel):
                 model=model_name,
                 api_key=groq_api_key,
                 temperature=0,
-                max_tokens=8192
+                max_tokens=1024
             )
 
         elif self.model_provider == "ollama":
