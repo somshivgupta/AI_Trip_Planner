@@ -6,3 +6,13 @@ llm:
   groq:
     provider: "groq"
     model_name: "openai/gpt-oss-120b"
+
+  ollama_cloud:
+    provider: "ollama_cloud"
+    model_name: "gpt-oss:120b"
+    base_url: "https://ollama.com/v1"
+
+  nvidia:
+    provider: "nvidia"
+    model_name: "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    base_url: "https://integrate.api.nvidia.com/v1"

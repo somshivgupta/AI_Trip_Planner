@@ -10,7 +10,10 @@ requires-python = ">=3.11"
 dependencies = [
     "cachetools>=8.0.1",
     "langchain-ollama>=1.1.0",
+    "langchain[mcp]>=1.4.9",
+    "mcp[cli]>=2.3.0",
     "python-dotenv>=1.2.4",
+    "python-jose[cryptography]>=3.5.0",
 ]
 
 [project.scripts]

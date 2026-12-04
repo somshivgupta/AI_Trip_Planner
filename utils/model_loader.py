@@ -2,8 +2,10 @@ import os
 from dotenv import load_dotenv
 from typing import Literal, Optional, Any
 from pydantic import BaseModel, Field
+
 from langchain_groq import ChatGroq
 from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
 
 from utils.config_loader import load_config
 
@@ -20,7 +22,7 @@ class ConfigLoader:
 
 
 class ModelLoader(BaseModel):
-    model_provider: Literal["groq", "ollama"] = "groq"
+    model_provider: Literal["groq", "ollama", "ollama_cloud", "nvidia"] = "groq"
     config: Optional[ConfigLoader] = Field(default=None, exclude=True)
 
     class Config:
@@ -51,7 +53,7 @@ class ModelLoader(BaseModel):
             )
 
         elif self.model_provider == "ollama":
-            print("Loading LLM from Ollama...")
+            print("Loading LLM from local Ollama...")
 
             model_name = self.config["llm"]["ollama"]["model_name"]
 
@@ -59,3 +61,47 @@ class ModelLoader(BaseModel):
                 model=model_name,
                 temperature=0
             )
+
+        elif self.model_provider == "nvidia":
+            print("Loading LLM from NVIDIA NIM...")
+
+            api_key = os.getenv("NVIDIA_API_KEY")
+
+            if not api_key:
+                raise ValueError("NVIDIA_API_KEY is missing")
+
+            model_name = self.config["llm"]["nvidia"]["model_name"]
+
+            base_url = self.config["llm"]["nvidia"]["base_url"]
+
+            return ChatOpenAI(
+                model=model_name,
+                api_key=api_key,
+                base_url=base_url,
+                temperature=0,
+                max_tokens=512
+            )
+
+        elif self.model_provider == "ollama_cloud":
+            print("Loading LLM from Ollama Cloud...")
+
+            api_key = os.getenv("OLLAMA_API_KEY")
+
+            if not api_key:
+                raise ValueError("OLLAMA_API_KEY is missing")
+
+            model_name = self.config["llm"]["ollama_cloud"]["model_name"]
+
+            base_url = self.config["llm"]["ollama_cloud"].get(
+                "base_url",
+                "https://ollama.com/v1"
+            )
+
+            return ChatOpenAI(
+                model=model_name,
+                api_key=api_key,
+                base_url=base_url,
+                temperature=0
+            )
+
+        raise ValueError(f"Unsupported model provider: {self.model_provider}")

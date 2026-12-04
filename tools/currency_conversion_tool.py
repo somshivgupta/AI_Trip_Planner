@@ -28,4 +28,3 @@ class CurrencyConverterTool:
 
     async def close(self):
         await self.currency_service.close()
-

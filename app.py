@@ -105,7 +105,7 @@ async def lifespan(app: FastAPI):
     print("Initializing Travel Agent Graph...")
 
     checkpointer = InMemorySaver()
-    graph_builder = GraphBuilder(model_provider="groq")
+    graph_builder = GraphBuilder(model_provider="ollama_cloud")
 
     app.state.system_prompt = graph_builder.system_prompt
     app.state.graph_builder = graph_builder
